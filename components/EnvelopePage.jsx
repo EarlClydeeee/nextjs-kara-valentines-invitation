@@ -37,21 +37,27 @@ export default function EnvelopePage() {
 
           <div 
             className={`relative w-full max-w-2xl mx-auto ${!isOpen ? 'cursor-pointer' : ''}`}
-            style={{ aspectRatio: '1.6/1' }}
+            style={{ 
+              aspectRatio: '1.6/1',
+              perspective: '1200px',
+              perspectiveOrigin: '50% 50%'
+            }}
             onClick={!isOpen ? handleEnvelopeClick : undefined}
           >
             {/* Letter with Continue button - Paper texture */}
             <div 
-              className={`absolute bg-white rounded-lg shadow-2xl flex items-center justify-center p-8 md:p-12 transition-all duration-1000 ease-out ${
-                isOpen 
-                  ? 'inset-0 translate-y-[-80%] scale-105 opacity-100' 
-                  : 'inset-4 translate-y-[20%] scale-90 opacity-0'
+              className={`absolute bg-white rounded-lg shadow-2xl flex items-center justify-center p-8 md:p-12 ${
+                isOpen ? 'opacity-100' : 'opacity-0'
               }`}
               style={{
+                inset: isOpen ? '0' : '10%',
+                transform: isOpen ? 'translateY(-80%) scale(1.05)' : 'translateY(20%) scale(0.9)',
                 transformOrigin: 'center center',
                 pointerEvents: isOpen ? 'auto' : 'none',
                 visibility: isOpen ? 'visible' : 'hidden',
                 zIndex: isOpen ? 50 : 0,
+                transition: 'all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1)',
+                transitionDelay: isOpen ? '0.3s' : '0s',
                 background: 'linear-gradient(to bottom, #fffef9 0%, #fffcf5 100%)',
                 backgroundImage: `
                   linear-gradient(to bottom, #fffef9 0%, #fffcf5 100%),
@@ -90,30 +96,71 @@ export default function EnvelopePage() {
 
             {/* Envelope Back */}
             <div 
-              className="absolute inset-0 bg-gradient-to-br from-pink-300 via-pink-400 to-pink-500 rounded-lg shadow-2xl"
-              style={{ zIndex: 5 }}
+              className="absolute inset-0 bg-gradient-to-br from-pink-300 via-pink-400 to-pink-500 rounded-lg"
+              style={{ 
+                zIndex: 5,
+                boxShadow: '0 8px 30px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2)',
+                transformStyle: 'preserve-3d',
+              }}
             >
+              {/* Envelope texture/pattern */}
               <div className="absolute inset-0 opacity-20 pointer-events-none">
                 <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-pink-600" 
                      style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }}></div>
                 <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-pink-600" 
                      style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 0)' }}></div>
               </div>
+              
+              {/* Envelope opening shadow */}
+              <div 
+                className="absolute top-0 left-0 right-0 pointer-events-none"
+                style={{
+                  height: '50%',
+                  background: 'linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, transparent 100%)',
+                  opacity: isOpen ? 1 : 0,
+                  transition: 'opacity 1.2s cubic-bezier(0.4, 0.0, 0.2, 1)',
+                  clipPath: 'polygon(0 0, 50% 100%, 100% 0)',
+                }}
+              />
             </div>
 
             {/* Envelope Flap */}
             <div 
-              className={`absolute top-0 left-0 right-0 origin-top transition-all duration-1000 ${
-                isOpen 
-                  ? '-translate-y-[100%] -rotate-[180deg]' 
-                  : 'translate-y-0 rotate-0'
-              }`}
-              style={{ height: '50%', zIndex: 10, transformStyle: 'preserve-3d' }}
+              className="absolute top-0 left-0 right-0"
+              style={{ 
+                height: '50%', 
+                zIndex: 10,
+                transformStyle: 'preserve-3d',
+                transformOrigin: 'top center',
+                transform: isOpen ? 'rotateX(-120deg)' : 'rotateX(0deg)',
+                transition: 'transform 1.2s cubic-bezier(0.4, 0.0, 0.2, 1)',
+              }}
             >
               <div 
-                className="absolute inset-0 bg-gradient-to-br from-pink-400 to-pink-500 shadow-2xl"
-                style={{ clipPath: 'polygon(0 0, 50% 100%, 100% 0)' }}
+                className="absolute inset-0 bg-gradient-to-br from-pink-400 to-pink-500"
+                style={{ 
+                  clipPath: 'polygon(0 0, 50% 100%, 100% 0)',
+                  boxShadow: isOpen 
+                    ? '0 25px 50px rgba(0, 0, 0, 0.3), 0 10px 20px rgba(0, 0, 0, 0.2)' 
+                    : '0 10px 25px rgba(0, 0, 0, 0.2)',
+                  transition: 'box-shadow 1.2s cubic-bezier(0.4, 0.0, 0.2, 1)',
+                  filter: isOpen ? 'brightness(0.95)' : 'brightness(1)',
+                  backfaceVisibility: 'visible',
+                }}
               >
+                {/* Paper crease effect */}
+                <div 
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    background: isOpen 
+                      ? 'linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, transparent 30%, transparent 70%, rgba(255,255,255,0.1) 100%)'
+                      : 'transparent',
+                    transition: 'background 1.2s cubic-bezier(0.4, 0.0, 0.2, 1)',
+                    clipPath: 'polygon(0 0, 50% 100%, 100% 0)',
+                  }}
+                />
+                
+                {/* Heart seal */}
                 {!isOpen && (
                   <div 
                     className="absolute pointer-events-none" 
@@ -127,6 +174,19 @@ export default function EnvelopePage() {
                   </div>
                 )}
               </div>
+              
+              {/* Dynamic shadow underneath the lifting flap */}
+              <div 
+                className="absolute top-0 left-0 right-0 pointer-events-none"
+                style={{
+                  height: '100%',
+                  opacity: isOpen ? 0.4 : 0,
+                  transition: 'opacity 1.2s cubic-bezier(0.4, 0.0, 0.2, 1)',
+                  background: 'radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0.3) 0%, transparent 70%)',
+                  transform: 'translateZ(-1px)',
+                  clipPath: 'polygon(0 0, 50% 100%, 100% 0)',
+                }}
+              />
             </div>
           </div>
 
