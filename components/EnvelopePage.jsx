@@ -28,8 +28,8 @@ export default function EnvelopePage() {
       <div className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-pink-50 via-white to-pink-100">
         <div className="max-w-3xl w-full">
           {!isOpen && (
-            <div className="text-center mb-12 animate-fade-in">
-              <h1 className="text-3xl md:text-5xl font-serif text-gray-800 mb-2">
+            <div className="relative right-43 bottom-10 mb-12 animate-fade-in flex justify-end items-center">
+              <h1 className="text-3xl md:text-5xl font-serif text-gray-800 mb-2 text-right">
                 To my dear, Kara Eiren
               </h1>
             </div>
@@ -69,14 +69,17 @@ export default function EnvelopePage() {
               {isOpen && (
                 <div className="text-center animate-fade-in w-full">
                   <h2 className="text-2xl md:text-4xl font-serif text-gray-800 mb-6">
-                    Dear Kara Eiren,
+                    Dear my Love,
                   </h2>
                   <p className="text-lg md:text-xl text-gray-700 mb-8 leading-relaxed">
-                    I have something special I'd like to share with you. Join me on a little journey...
+                    <br></br>
+                    I have something special I'd like to share with you. <br />
+                    Please cooperate, wag mag-si-si-sigaw...
                   </p>
                   <button
                     type="button"
-                    className="anime-button bg-gradient-to-r from-pink-400 to-pink-600 text-white px-12 py-4 rounded-full text-xl font-bold shadow-lg hover:shadow-xl transition-all"
+                    className="relative top-8 text-xl md:text-2xl lg:text-3xl font-serif hover:scale-105 transition-all"
+                    style={{ color: '#E84C88' }}
                     onClick={handleNext}
                   >
                     Continue
@@ -128,8 +131,8 @@ export default function EnvelopePage() {
           </div>
 
           {!isOpen && (
-            <div className="text-center mt-12 animate-bounce">
-              <p className="text-2xl md:text-3xl font-serif text-gray-600">
+            <div className="relative right-10 top-10 text-center mt-12 animate-bounce flex justify-center items-center">
+              <p className="text-2xl md:text-3xl font-serif text-gray-600 text-center">
                 Click to open!
               </p>
             </div>
