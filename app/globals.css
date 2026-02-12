@@ -1,9 +1,9 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@300;400;600;700;800&display=swap');
 
 @theme inline {
-  --font-sans: 'Nunito', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Quicksand', 'Georgia', serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-serif), 'Georgia', serif;
+  --font-cursive: var(--font-cursive), cursive;
 }
 
 * {

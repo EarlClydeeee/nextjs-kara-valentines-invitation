@@ -52,7 +52,7 @@ export default function CountdownPage({ onNext }) {
           <div className="relative w-full">
             
             <div className="absolute inset-0 flex flex-col items-center justify-center px-8 py-12 md:px-16 md:py-20 lg:px-20 lg:py-24">
-              <h2 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-serif mb-8 font-bold" style={{ fontFamily: 'Brush Script MT, cursive', color: '#E84C88' }}>
+              <h2 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-serif mb-8 font-bold" style={{ fontFamily: 'var(--font-cursive), cursive', color: '#E84C88' }}>
                 Valentine's Day
               </h2>
               
@@ -94,19 +94,10 @@ export default function CountdownPage({ onNext }) {
               
               <button
                 onClick={onNext}
-                className="flex items-center justify-center gap-3 bg-gradient-to-r from-pink-300 to-pink-400 text-white px-12 py-4 md:px-16 md:py-5 lg:px-20 lg:py-6 rounded-full text-xl md:text-2xl lg:text-3xl font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all border-2 border-pink-200 focus:outline-none focus:ring-4 focus:ring-pink-300 active:scale-95"
+                className="relative top-8 text-xl md:text-2xl lg:text-3xl font-serif hover:scale-105 transition-all"
+                style={{ color: '#E84C88' }}
               >
-                <span>Continue</span>
-                <svg
-                  className="w-7 h-7 md:w-8 md:h-8 animate-bounce"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2.5}
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 17l5-5m0 0l-5-5m5 5H6" />
-                </svg>
+                Continue
               </button>
 
               {/* Decorative footer */}
